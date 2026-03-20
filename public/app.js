@@ -793,9 +793,13 @@ function initOnboarding() {
 
 function hideOnboarding() {
   const overlay = document.getElementById('onboarding-overlay');
-  overlay.style.opacity = '0';
-  overlay.style.transition = 'opacity 0.5s';
-  setTimeout(() => overlay.style.display='none', 500);
+  if (!overlay) return;
+  overlay.style.pointerEvents = 'none';
+  overlay.style.transition = 'opacity 0.4s ease';
+  requestAnimationFrame(() => {
+    overlay.style.opacity = '0';
+    setTimeout(() => { overlay.style.display = 'none'; }, 420);
+  });
 }
 
 function showOnbStep(newStep, direction) {
@@ -856,7 +860,9 @@ function updateOnbNav() {
 
 function nextOnbStep() {
   if (currentOnbStep === TOTAL_ONB_STEPS - 1) {
-    saveOnboardingData(); hideOnboarding(); return;
+    try { saveOnboardingData(); } catch(err) { console.error('FitTrack onboarding save error:', err); }
+    hideOnboarding();
+    return;
   }
   if (currentOnbStep === 1) {
     const fn = document.getElementById('onb-firstname').value.trim();
