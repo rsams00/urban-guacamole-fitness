@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>FitTrack Dashboard</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
@@ -10,450 +10,492 @@
   <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-  <!-- Sidebar -->
-  <aside class="sidebar">
-    <div class="sidebar-brand">
-      <div class="brand-icon">&#9889;</div>
-      <span>FitTrack</span>
+
+<!-- ===================== ONBOARDING OVERLAY ===================== -->
+<div id="onboarding-overlay" class="onboarding-overlay">
+  <div class="onboarding-card">
+    <div class="onb-dots" id="onb-dots">
+      <span class="onb-dot active" data-step="0"></span>
+      <span class="onb-dot" data-step="1"></span>
+      <span class="onb-dot" data-step="2"></span>
+      <span class="onb-dot" data-step="3"></span>
+      <span class="onb-dot" data-step="4"></span>
+      <span class="onb-dot" data-step="5"></span>
     </div>
-    <nav class="sidebar-nav">
-      <a href="#" class="nav-item active" data-section="overview">
-        <span class="nav-icon">&#9632;</span> Overview
-      </a>
-      <a href="#" class="nav-item" data-section="log">
-        <span class="nav-icon">&#43;</span> Log Entry
-      </a>
-      <a href="#" class="nav-item" data-section="body">
-        <span class="nav-icon">&#9675;</span> Body Stats
-      </a>
-      <a href="#" class="nav-item" data-section="nutrition">
-        <span class="nav-icon">&#9670;</span> Nutrition
-      </a>
-      <a href="#" class="nav-item" data-section="workouts">
-        <span class="nav-icon">&#9733;</span> Workouts
-      </a>
-      <a href="#" class="nav-item" data-section="goals">
-        <span class="nav-icon">&#9650;</span> Goals
-      </a>
-    </nav>
-    <div class="sidebar-footer">
-      <button class="btn-clear" onclick="clearAllData()">Clear All Data</button>
-    </div>
-  </aside>
 
-  <!-- Main Content -->
-  <main class="main-content">
-    <header class="top-bar">
-      <div>
-        <h1 class="page-title" id="page-title">Overview</h1>
-        <p class="page-subtitle" id="page-subtitle">Your health at a glance</p>
+    <div class="steps-track" id="steps-track">
+
+      <!-- Step 0: Welcome -->
+      <div class="onb-step active" id="onb-step-0">
+        <div class="onb-icon-lg">⚡</div>
+        <h1 class="onb-h1">Welcome to FitTrack</h1>
+        <p class="onb-sub">Your personal health & fitness command center. Let's set you up in just a few steps.</p>
+        <div class="onb-features">
+          <div class="onb-feat"><span class="feat-icon" style="background:#eff6ff;color:#2563eb">📊</span><span>Smart Charts &amp; KPIs</span></div>
+          <div class="onb-feat"><span class="feat-icon" style="background:#f0fdf4;color:#10b981">🎯</span><span>Goal Tracking</span></div>
+          <div class="onb-feat"><span class="feat-icon" style="background:#faf5ff;color:#8b5cf6">📧</span><span>Daily Email Summaries</span></div>
+        </div>
       </div>
-      <div class="date-display" id="current-date"></div>
-    </header>
 
-    <!-- OVERVIEW SECTION -->
-    <section id="section-overview" class="section active">
-      <!-- KPI Cards -->
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-icon blue">&#9651;</div>
-          <div class="kpi-content">
-            <p class="kpi-label">Current Weight</p>
-            <p class="kpi-value" id="kpi-weight">--</p>
-            <p class="kpi-delta" id="kpi-weight-delta"></p>
-          </div>
+      <!-- Step 1: Name -->
+      <div class="onb-step" id="onb-step-1">
+        <div class="onb-icon">👤</div>
+        <h2 class="onb-h2">What's your name?</h2>
+        <p class="onb-desc">We'll use this to personalize your experience.</p>
+        <div class="onb-name-preview" id="onb-name-preview">Hello! 👋</div>
+        <div class="onb-form">
+          <input type="text" id="onb-firstname" class="onb-input" placeholder="First Name *" oninput="updateNamePreview()" autocomplete="given-name"/>
+          <input type="text" id="onb-lastname" class="onb-input" placeholder="Last Name *" oninput="updateNamePreview()" autocomplete="family-name"/>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-icon teal">&#9632;</div>
-          <div class="kpi-content">
-            <p class="kpi-label">BMI</p>
-            <p class="kpi-value" id="kpi-bmi">--</p>
-            <p class="kpi-delta" id="kpi-bmi-label"></p>
+      </div>
+
+      <!-- Step 2: Email -->
+      <div class="onb-step" id="onb-step-2">
+        <div class="onb-icon">📬</div>
+        <h2 class="onb-h2">Stay connected</h2>
+        <p class="onb-desc">Add your email to receive your personalized daily health summaries.</p>
+        <div class="onb-form">
+          <input type="email" id="onb-email" class="onb-input" placeholder="Email Address *" autocomplete="email"/>
+          <div class="onb-toggle-row">
+            <div class="toggle-text">
+              <div class="toggle-label">Daily Health Summary</div>
+              <div class="toggle-desc">Get a personalized recap each evening</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="onb-email-optin" checked/>
+              <span class="toggle-slider"></span>
+            </label>
           </div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-icon purple">&#9670;</div>
-          <div class="kpi-content">
-            <p class="kpi-label">Avg Daily Calories</p>
-            <p class="kpi-value" id="kpi-calories">--</p>
-            <p class="kpi-delta" id="kpi-calories-delta"></p>
-          </div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-icon green">&#9733;</div>
-          <div class="kpi-content">
-            <p class="kpi-label">Workouts (30 days)</p>
-            <p class="kpi-value" id="kpi-workouts">--</p>
-            <p class="kpi-delta" id="kpi-workouts-delta"></p>
-          </div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-icon orange">&#9675;</div>
-          <div class="kpi-content">
-            <p class="kpi-label">Avg Daily Steps</p>
-            <p class="kpi-value" id="kpi-steps">--</p>
-            <p class="kpi-delta" id="kpi-steps-delta"></p>
-          </div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-icon red">&#9829;</div>
-          <div class="kpi-content">
-            <p class="kpi-label">Avg Resting HR</p>
-            <p class="kpi-value" id="kpi-hr">--</p>
-            <p class="kpi-delta" id="kpi-hr-delta"></p>
+          <div class="email-preview-mini">
+            <div class="ep-header">⚡ FitTrack · Daily Summary</div>
+            <div class="ep-body">Weight: 175 lbs &nbsp;·&nbsp; Steps: 8,243 &nbsp;·&nbsp; 🎯 82% of goals met</div>
           </div>
         </div>
       </div>
 
-      <!-- Goal Progress -->
-      <div class="card full-width" id="goal-progress-card" style="display:none">
-        <h2 class="card-title">Goal Progress</h2>
-        <div class="goal-bars" id="goal-bars"></div>
-      </div>
-
-      <!-- Charts Row -->
-      <div class="charts-grid">
-        <div class="card">
-          <h2 class="card-title">Weight Trend</h2>
-          <div class="chart-container">
-            <canvas id="weightChart"></canvas>
+      <!-- Step 3: Profile Picture + Bio (optional) -->
+      <div class="onb-step" id="onb-step-3">
+        <div class="onb-icon">🖼️</div>
+        <h2 class="onb-h2">Add your personal touch</h2>
+        <p class="onb-desc">Optional — make your dashboard feel like yours.</p>
+        <div class="onb-form">
+          <div class="avatar-upload-area" id="avatar-upload-area" onclick="document.getElementById('avatar-file-input').click()">
+            <img id="avatar-img-preview" src="" alt="" style="display:none"/>
+            <div id="avatar-placeholder-content">
+              <div style="font-size:2.5rem;margin-bottom:6px">📷</div>
+              <div style="font-size:0.85rem;font-weight:600;color:#475569">Click to upload photo</div>
+              <div style="font-size:0.75rem;color:#94a3b8;margin-top:2px">JPG, PNG up to 5MB</div>
+            </div>
           </div>
-          <p class="no-data-msg" id="no-weight">No weight data yet. Log entries to see your trend.</p>
-        </div>
-        <div class="card">
-          <h2 class="card-title">Calorie Intake</h2>
-          <div class="chart-container">
-            <canvas id="calorieChart"></canvas>
-          </div>
-          <p class="no-data-msg" id="no-calorie">No calorie data yet. Log your nutrition to track intake.</p>
+          <input type="file" id="avatar-file-input" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)"/>
+          <textarea id="onb-bio" class="onb-input onb-textarea" placeholder="Short bio (optional) — e.g. 'Marathon runner chasing a sub-4 hour finish'" rows="3"></textarea>
         </div>
       </div>
 
-      <div class="charts-grid">
-        <div class="card">
-          <h2 class="card-title">Workout Frequency</h2>
-          <div class="chart-container">
-            <canvas id="workoutChart"></canvas>
-          </div>
-          <p class="no-data-msg" id="no-workout">No workout data yet. Log your workouts to see frequency.</p>
-        </div>
-        <div class="card">
-          <h2 class="card-title">Macronutrient Breakdown</h2>
-          <div class="chart-container chart-container-sm">
-            <canvas id="macroChart"></canvas>
-          </div>
-          <p class="no-data-msg" id="no-macro">No nutrition data yet. Log meals to see macros.</p>
-        </div>
-      </div>
-
-      <div class="charts-grid">
-        <div class="card">
-          <h2 class="card-title">Daily Steps</h2>
-          <div class="chart-container">
-            <canvas id="stepsChart"></canvas>
-          </div>
-          <p class="no-data-msg" id="no-steps">No steps data yet. Log your daily steps.</p>
-        </div>
-        <div class="card">
-          <h2 class="card-title">Body Fat %</h2>
-          <div class="chart-container">
-            <canvas id="bfChart"></canvas>
-          </div>
-          <p class="no-data-msg" id="no-bf">No body fat data logged yet.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- LOG ENTRY SECTION -->
-    <section id="section-log" class="section">
-      <div class="log-grid">
-        <div class="card">
-          <h2 class="card-title">&#9632; Body Stats</h2>
-          <form class="log-form" onsubmit="logBodyStats(event)">
-            <div class="form-group">
-              <label>Date</label>
-              <input type="date" id="body-date" required />
+      <!-- Step 4: Health Basics (optional) -->
+      <div class="onb-step" id="onb-step-4">
+        <div class="onb-icon">📏</div>
+        <h2 class="onb-h2">Your health basics</h2>
+        <p class="onb-desc">Optional — helps calculate BMI and calorie estimates accurately.</p>
+        <div class="onb-form">
+          <div class="onb-grid2">
+            <div class="onb-field">
+              <label>Height (inches)</label>
+              <input type="number" id="onb-height" class="onb-input" placeholder="e.g. 70" min="48" max="96" step="0.5"/>
             </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Weight (lbs)</label>
-                <input type="number" id="body-weight" step="0.1" min="50" max="700" placeholder="e.g. 175.5" />
-              </div>
-              <div class="form-group">
-                <label>Body Fat %</label>
-                <input type="number" id="body-fat" step="0.1" min="1" max="60" placeholder="e.g. 18.5" />
-              </div>
+            <div class="onb-field">
+              <label>Age</label>
+              <input type="number" id="onb-age" class="onb-input" placeholder="e.g. 28" min="13" max="100"/>
             </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Resting HR (bpm)</label>
-                <input type="number" id="body-hr" min="30" max="150" placeholder="e.g. 62" />
-              </div>
-              <div class="form-group">
-                <label>Sleep (hrs)</label>
-                <input type="number" id="body-sleep" step="0.5" min="0" max="24" placeholder="e.g. 7.5" />
-              </div>
+            <div class="onb-field">
+              <label>Current Weight (lbs)</label>
+              <input type="number" id="onb-weight" class="onb-input" placeholder="e.g. 175" step="0.1"/>
             </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Steps</label>
-                <input type="number" id="body-steps" min="0" max="100000" placeholder="e.g. 8500" />
-              </div>
-              <div class="form-group">
-                <label>Water (oz)</label>
-                <input type="number" id="body-water" min="0" max="500" placeholder="e.g. 80" />
-              </div>
-            </div>
-            <button type="submit" class="btn-primary">Save Body Stats</button>
-          </form>
-        </div>
-
-        <div class="card">
-          <h2 class="card-title">&#9670; Nutrition Log</h2>
-          <form class="log-form" onsubmit="logNutrition(event)">
-            <div class="form-group">
-              <label>Date</label>
-              <input type="date" id="nutrition-date" required />
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Calories</label>
-                <input type="number" id="nutr-calories" min="0" max="10000" placeholder="e.g. 2100" />
-              </div>
-              <div class="form-group">
-                <label>Protein (g)</label>
-                <input type="number" id="nutr-protein" min="0" max="500" placeholder="e.g. 150" />
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Carbs (g)</label>
-                <input type="number" id="nutr-carbs" min="0" max="1000" placeholder="e.g. 250" />
-              </div>
-              <div class="form-group">
-                <label>Fats (g)</label>
-                <input type="number" id="nutr-fats" min="0" max="300" placeholder="e.g. 70" />
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Meal Notes (optional)</label>
-              <input type="text" id="nutr-notes" placeholder="e.g. Clean eating day" />
-            </div>
-            <button type="submit" class="btn-primary">Save Nutrition</button>
-          </form>
-        </div>
-
-        <div class="card">
-          <h2 class="card-title">&#9733; Workout Log</h2>
-          <form class="log-form" onsubmit="logWorkout(event)">
-            <div class="form-group">
-              <label>Date</label>
-              <input type="date" id="workout-date" required />
-            </div>
-            <div class="form-group">
-              <label>Workout Type</label>
-              <select id="workout-type">
-                <option value="Strength">Strength Training</option>
-                <option value="Cardio">Cardio</option>
-                <option value="HIIT">HIIT</option>
-                <option value="Yoga">Yoga / Flexibility</option>
-                <option value="Sports">Sports</option>
-                <option value="Walking">Walking / Hiking</option>
-                <option value="Other">Other</option>
+            <div class="onb-field">
+              <label>Biological Sex</label>
+              <select id="onb-sex" class="onb-input">
+                <option value="">Select</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other / Prefer not to say</option>
               </select>
             </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Duration (min)</label>
-                <input type="number" id="workout-duration" min="1" max="600" placeholder="e.g. 60" />
-              </div>
-              <div class="form-group">
-                <label>Calories Burned</label>
-                <input type="number" id="workout-calories" min="0" max="3000" placeholder="e.g. 400" />
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Notes (optional)</label>
-              <input type="text" id="workout-notes" placeholder="e.g. PR on bench press!" />
-            </div>
-            <button type="submit" class="btn-primary">Save Workout</button>
-          </form>
+          </div>
+          <div class="onb-field">
+            <label>Activity Level</label>
+            <select id="onb-activity" class="onb-input">
+              <option value="">Select</option>
+              <option value="sedentary">Sedentary (desk job, little exercise)</option>
+              <option value="light">Lightly Active (1–3 days/week)</option>
+              <option value="moderate">Moderately Active (3–5 days/week)</option>
+              <option value="active">Very Active (6–7 days/week)</option>
+              <option value="athlete">Athlete (training 2x/day)</option>
+            </select>
+          </div>
         </div>
       </div>
 
-      <!-- Recent Entries -->
-      <div class="card full-width mt-16">
-        <h2 class="card-title">Recent Log Entries</h2>
-        <div id="recent-entries">
-          <p class="empty-state">No entries logged yet. Start adding data above!</p>
-        </div>
+      <!-- Step 5: Done -->
+      <div class="onb-step" id="onb-step-5">
+        <canvas id="confetti-canvas" style="position:absolute;top:0;left:0;pointer-events:none;border-radius:24px"></canvas>
+        <div class="done-icon" id="done-icon">🎉</div>
+        <h2 class="onb-h2" id="done-title">You're all set!</h2>
+        <p class="onb-desc" id="done-desc">Your FitTrack dashboard is ready. Start logging data to see your progress come to life.</p>
+        <div class="done-checklist" id="done-checklist"></div>
       </div>
-    </section>
 
-    <!-- BODY STATS SECTION -->
-    <section id="section-body" class="section">
-      <div class="charts-grid">
-        <div class="card">
-          <h2 class="card-title">Weight Over Time</h2>
-          <div class="chart-container"><canvas id="bodyWeightChart"></canvas></div>
-          <p class="no-data-msg" id="no-body-weight">No weight data logged.</p>
-        </div>
-        <div class="card">
-          <h2 class="card-title">Body Fat % Over Time</h2>
-          <div class="chart-container"><canvas id="bodyFatChart"></canvas></div>
-          <p class="no-data-msg" id="no-body-fat">No body fat data logged.</p>
-        </div>
-      </div>
-      <div class="charts-grid">
-        <div class="card">
-          <h2 class="card-title">Resting Heart Rate</h2>
-          <div class="chart-container"><canvas id="hrChart"></canvas></div>
-          <p class="no-data-msg" id="no-hr">No heart rate data logged.</p>
-        </div>
-        <div class="card">
-          <h2 class="card-title">Sleep Duration</h2>
-          <div class="chart-container"><canvas id="sleepChart"></canvas></div>
-          <p class="no-data-msg" id="no-sleep">No sleep data logged.</p>
-        </div>
-      </div>
-      <div class="card full-width">
-        <h2 class="card-title">Water Intake (oz)</h2>
-        <div class="chart-container"><canvas id="waterChart"></canvas></div>
-        <p class="no-data-msg" id="no-water">No water intake data logged.</p>
-      </div>
-    </section>
+    </div><!-- end steps-track -->
 
-    <!-- NUTRITION SECTION -->
-    <section id="section-nutrition" class="section">
-      <div class="charts-grid">
-        <div class="card">
-          <h2 class="card-title">Calorie Trend</h2>
-          <div class="chart-container"><canvas id="nutrCalChart"></canvas></div>
-          <p class="no-data-msg" id="no-nutr-cal">No calorie data logged.</p>
-        </div>
-        <div class="card">
-          <h2 class="card-title">Protein Intake (g)</h2>
-          <div class="chart-container"><canvas id="proteinChart"></canvas></div>
-          <p class="no-data-msg" id="no-protein">No protein data logged.</p>
-        </div>
-      </div>
-      <div class="charts-grid">
-        <div class="card">
-          <h2 class="card-title">Carbs vs Fats (g)</h2>
-          <div class="chart-container"><canvas id="carbsFatsChart"></canvas></div>
-          <p class="no-data-msg" id="no-carbs-fats">No carb/fat data logged.</p>
-        </div>
-        <div class="card">
-          <h2 class="card-title">Average Macros</h2>
-          <div class="chart-container chart-container-sm"><canvas id="avgMacroChart"></canvas></div>
-          <p class="no-data-msg" id="no-avg-macro">No nutrition data logged.</p>
-        </div>
-      </div>
-    </section>
+    <div class="onb-nav">
+      <button class="onb-btn-back" id="onb-btn-back" onclick="prevOnbStep()" style="visibility:hidden">← Back</button>
+      <div style="flex:1"></div>
+      <button class="onb-btn-skip" id="onb-btn-skip" onclick="skipOnbStep()" style="visibility:hidden">Skip</button>
+      <button class="onb-btn-next" id="onb-btn-next" onclick="nextOnbStep()">Get Started →</button>
+    </div>
+  </div>
+</div>
 
-    <!-- WORKOUTS SECTION -->
-    <section id="section-workouts" class="section">
-      <div class="charts-grid">
-        <div class="card">
-          <h2 class="card-title">Workout Frequency (Last 30 Days)</h2>
-          <div class="chart-container"><canvas id="wkFreqChart"></canvas></div>
-          <p class="no-data-msg" id="no-wk-freq">No workout data logged.</p>
-        </div>
-        <div class="card">
-          <h2 class="card-title">Workout Type Distribution</h2>
-          <div class="chart-container chart-container-sm"><canvas id="wkTypeChart"></canvas></div>
-          <p class="no-data-msg" id="no-wk-type">No workout data logged.</p>
-        </div>
-      </div>
-      <div class="charts-grid">
-        <div class="card">
-          <h2 class="card-title">Duration Per Session (min)</h2>
-          <div class="chart-container"><canvas id="wkDurChart"></canvas></div>
-          <p class="no-data-msg" id="no-wk-dur">No workout data logged.</p>
-        </div>
-        <div class="card">
-          <h2 class="card-title">Calories Burned Per Session</h2>
-          <div class="chart-container"><canvas id="wkCalBurnChart"></canvas></div>
-          <p class="no-data-msg" id="no-wk-cal-burn">No workout data logged.</p>
-        </div>
-      </div>
-      <div class="card full-width">
-        <h2 class="card-title">Workout Log</h2>
-        <div id="workout-table-container">
-          <p class="empty-state">No workouts logged yet.</p>
-        </div>
-      </div>
-    </section>
+<!-- ===================== MAIN APP ===================== -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">&#9889;</div>
+    <span>FitTrack</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-section="overview"><span class="nav-icon">&#9632;</span> Overview</a>
+    <a href="#" class="nav-item" data-section="log"><span class="nav-icon">&#43;</span> Log Entry</a>
+    <a href="#" class="nav-item" data-section="body"><span class="nav-icon">&#9675;</span> Body Stats</a>
+    <a href="#" class="nav-item" data-section="nutrition"><span class="nav-icon">&#9670;</span> Nutrition</a>
+    <a href="#" class="nav-item" data-section="workouts"><span class="nav-icon">&#9733;</span> Workouts</a>
+    <a href="#" class="nav-item" data-section="goals"><span class="nav-icon">&#9650;</span> Goals</a>
+    <a href="#" class="nav-item" data-section="profile"><span class="nav-icon">&#9829;</span> Profile</a>
+  </nav>
+  <div id="sidebar-profile-area" class="sidebar-profile-area" style="display:none" onclick="switchSection('profile')">
+    <div class="sp-avatar" id="sp-avatar"></div>
+    <div class="sp-info">
+      <div class="sp-name" id="sp-name"></div>
+      <div class="sp-email" id="sp-email"></div>
+    </div>
+  </div>
+  <div class="sidebar-footer">
+    <button class="btn-clear" onclick="clearAllData()">Clear All Data</button>
+  </div>
+</aside>
 
-    <!-- GOALS SECTION -->
-    <section id="section-goals" class="section">
-      <div class="card full-width">
-        <h2 class="card-title">Set Your Health Goals</h2>
-        <form class="log-form goals-form" onsubmit="saveGoals(event)">
+<main class="main-content">
+  <header class="top-bar">
+    <div>
+      <h1 class="page-title" id="page-title">Overview</h1>
+      <p class="page-subtitle" id="page-subtitle">Your health at a glance</p>
+    </div>
+    <div class="top-bar-right">
+      <button class="btn-send-email" id="btn-send-email" onclick="sendEmailSummary()" style="display:none" title="Send daily summary to your email">📧 Send Summary</button>
+      <div class="date-display" id="current-date"></div>
+    </div>
+  </header>
+
+  <!-- OVERVIEW -->
+  <section id="section-overview" class="section active">
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-icon blue">&#9651;</div><div class="kpi-content"><p class="kpi-label">Current Weight</p><p class="kpi-value" id="kpi-weight">--</p><p class="kpi-delta" id="kpi-weight-delta"></p></div></div>
+      <div class="kpi-card"><div class="kpi-icon teal">&#9632;</div><div class="kpi-content"><p class="kpi-label">BMI</p><p class="kpi-value" id="kpi-bmi">--</p><p class="kpi-delta" id="kpi-bmi-label"></p></div></div>
+      <div class="kpi-card"><div class="kpi-icon purple">&#9670;</div><div class="kpi-content"><p class="kpi-label">Avg Daily Calories</p><p class="kpi-value" id="kpi-calories">--</p><p class="kpi-delta" id="kpi-calories-delta"></p></div></div>
+      <div class="kpi-card"><div class="kpi-icon green">&#9733;</div><div class="kpi-content"><p class="kpi-label">Workouts (30 days)</p><p class="kpi-value" id="kpi-workouts">--</p><p class="kpi-delta" id="kpi-workouts-delta"></p></div></div>
+      <div class="kpi-card"><div class="kpi-icon orange">&#9675;</div><div class="kpi-content"><p class="kpi-label">Avg Daily Steps</p><p class="kpi-value" id="kpi-steps">--</p><p class="kpi-delta" id="kpi-steps-delta"></p></div></div>
+      <div class="kpi-card"><div class="kpi-icon red">&#9829;</div><div class="kpi-content"><p class="kpi-label">Avg Resting HR</p><p class="kpi-value" id="kpi-hr">--</p><p class="kpi-delta" id="kpi-hr-delta"></p></div></div>
+    </div>
+
+    <div class="card full-width" id="goal-progress-card" style="display:none">
+      <h2 class="card-title">Today's Goal Progress</h2>
+      <div class="goal-bars" id="goal-bars"></div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="card">
+        <div class="chart-header"><h2 class="card-title">Weight Trend</h2><div class="period-filters" data-chart="weightChart"><button class="period-btn active" data-period="daily" title="Daily">D</button><button class="period-btn" data-period="monthly" title="Monthly">M</button><button class="period-btn" data-period="quarterly" title="Quarterly">Q</button><button class="period-btn" data-period="yearly" title="Yearly">Y</button></div></div>
+        <div class="chart-container"><canvas id="weightChart"></canvas></div>
+        <p class="no-data-msg" id="no-weight">No weight data yet. Log entries to see your trend.</p>
+      </div>
+      <div class="card">
+        <div class="chart-header"><h2 class="card-title">Calorie Intake</h2><div class="period-filters" data-chart="calorieChart"><button class="period-btn active" data-period="daily" title="Daily">D</button><button class="period-btn" data-period="monthly" title="Monthly">M</button><button class="period-btn" data-period="quarterly" title="Quarterly">Q</button><button class="period-btn" data-period="yearly" title="Yearly">Y</button></div></div>
+        <div class="chart-container"><canvas id="calorieChart"></canvas></div>
+        <p class="no-data-msg" id="no-calorie">No calorie data yet. Log your nutrition to track intake.</p>
+      </div>
+    </div>
+    <div class="charts-grid">
+      <div class="card">
+        <div class="chart-header"><h2 class="card-title">Workout Frequency</h2><div class="period-filters" data-chart="workoutChart"><button class="period-btn active" data-period="weekly" title="Weekly">W</button><button class="period-btn" data-period="monthly" title="Monthly">M</button><button class="period-btn" data-period="quarterly" title="Quarterly">Q</button><button class="period-btn" data-period="yearly" title="Yearly">Y</button></div></div>
+        <div class="chart-container"><canvas id="workoutChart"></canvas></div>
+        <p class="no-data-msg" id="no-workout">No workout data yet. Log your workouts to see frequency.</p>
+      </div>
+      <div class="card">
+        <div class="chart-header"><h2 class="card-title">Macronutrient Breakdown</h2></div>
+        <div class="chart-container chart-container-sm"><canvas id="macroChart"></canvas></div>
+        <p class="no-data-msg" id="no-macro">No nutrition data yet. Log meals to see macros.</p>
+      </div>
+    </div>
+    <div class="charts-grid">
+      <div class="card">
+        <div class="chart-header"><h2 class="card-title">Daily Steps</h2><div class="period-filters" data-chart="stepsChart"><button class="period-btn active" data-period="daily" title="Daily">D</button><button class="period-btn" data-period="monthly" title="Monthly">M</button><button class="period-btn" data-period="quarterly" title="Quarterly">Q</button><button class="period-btn" data-period="yearly" title="Yearly">Y</button></div></div>
+        <div class="chart-container"><canvas id="stepsChart"></canvas></div>
+        <p class="no-data-msg" id="no-steps">No steps data yet. Log your daily steps.</p>
+      </div>
+      <div class="card">
+        <div class="chart-header"><h2 class="card-title">Body Fat %</h2><div class="period-filters" data-chart="bfChart"><button class="period-btn active" data-period="daily" title="Daily">D</button><button class="period-btn" data-period="monthly" title="Monthly">M</button><button class="period-btn" data-period="quarterly" title="Quarterly">Q</button><button class="period-btn" data-period="yearly" title="Yearly">Y</button></div></div>
+        <div class="chart-container"><canvas id="bfChart"></canvas></div>
+        <p class="no-data-msg" id="no-bf">No body fat data logged yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOG ENTRY -->
+  <section id="section-log" class="section">
+    <div class="log-grid">
+      <div class="card">
+        <h2 class="card-title">&#9632; Body Stats</h2>
+        <form class="log-form" onsubmit="logBodyStats(event)">
+          <div class="form-group"><label>Date</label><input type="date" id="body-date" required/></div>
           <div class="form-row">
-            <div class="form-group">
-              <label>Height (inches)</label>
-              <input type="number" id="goal-height" step="0.5" min="48" max="96" placeholder="e.g. 70" />
-            </div>
-            <div class="form-group">
-              <label>Target Weight (lbs)</label>
-              <input type="number" id="goal-weight" step="0.1" min="50" max="700" placeholder="e.g. 165" />
-            </div>
+            <div class="form-group"><label>Weight (lbs)</label><input type="number" id="body-weight" step="0.1" min="50" max="700" placeholder="e.g. 175.5"/></div>
+            <div class="form-group"><label>Body Fat %</label><input type="number" id="body-fat" step="0.1" min="1" max="60" placeholder="e.g. 18.5"/></div>
           </div>
           <div class="form-row">
-            <div class="form-group">
-              <label>Daily Calorie Goal</label>
-              <input type="number" id="goal-calories" min="800" max="8000" placeholder="e.g. 2000" />
-            </div>
-            <div class="form-group">
-              <label>Daily Protein Goal (g)</label>
-              <input type="number" id="goal-protein" min="0" max="500" placeholder="e.g. 150" />
-            </div>
+            <div class="form-group"><label>Resting HR (bpm)</label><input type="number" id="body-hr" min="30" max="150" placeholder="e.g. 62"/></div>
+            <div class="form-group"><label>Sleep (hrs)</label><input type="number" id="body-sleep" step="0.5" min="0" max="24" placeholder="e.g. 7.5"/></div>
           </div>
           <div class="form-row">
-            <div class="form-group">
-              <label>Daily Steps Goal</label>
-              <input type="number" id="goal-steps" min="0" max="100000" placeholder="e.g. 10000" />
-            </div>
-            <div class="form-group">
-              <label>Weekly Workouts Goal</label>
-              <input type="number" id="goal-workouts" min="0" max="21" placeholder="e.g. 4" />
-            </div>
+            <div class="form-group"><label>Steps</label><input type="number" id="body-steps" min="0" max="100000" placeholder="e.g. 8500"/></div>
+            <div class="form-group"><label>Water (oz)</label><input type="number" id="body-water" min="0" max="500" placeholder="e.g. 80"/></div>
           </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Target Body Fat %</label>
-              <input type="number" id="goal-bodyfat" step="0.1" min="1" max="60" placeholder="e.g. 15" />
-            </div>
-            <div class="form-group">
-              <label>Daily Water Goal (oz)</label>
-              <input type="number" id="goal-water" min="0" max="500" placeholder="e.g. 96" />
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Sleep Goal (hrs)</label>
-              <input type="number" id="goal-sleep" step="0.5" min="4" max="12" placeholder="e.g. 8" />
-            </div>
-            <div class="form-group">
-              <label>Target Resting HR (bpm)</label>
-              <input type="number" id="goal-hr" min="30" max="120" placeholder="e.g. 60" />
-            </div>
-          </div>
-          <button type="submit" class="btn-primary">Save Goals</button>
+          <button type="submit" class="btn-primary">Save Body Stats</button>
         </form>
       </div>
-
-      <!-- Goals Summary -->
-      <div class="card full-width" id="goals-summary" style="display:none">
-        <h2 class="card-title">Current Goals</h2>
-        <div class="goals-display" id="goals-display"></div>
+      <div class="card">
+        <h2 class="card-title">&#9670; Nutrition Log</h2>
+        <form class="log-form" onsubmit="logNutrition(event)">
+          <div class="form-group"><label>Date</label><input type="date" id="nutrition-date" required/></div>
+          <div class="form-row">
+            <div class="form-group"><label>Calories</label><input type="number" id="nutr-calories" min="0" max="10000" placeholder="e.g. 2100"/></div>
+            <div class="form-group"><label>Protein (g)</label><input type="number" id="nutr-protein" min="0" max="500" placeholder="e.g. 150"/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Carbs (g)</label><input type="number" id="nutr-carbs" min="0" max="1000" placeholder="e.g. 250"/></div>
+            <div class="form-group"><label>Fats (g)</label><input type="number" id="nutr-fats" min="0" max="300" placeholder="e.g. 70"/></div>
+          </div>
+          <div class="form-group"><label>Notes (optional)</label><input type="text" id="nutr-notes" placeholder="e.g. Clean eating day"/></div>
+          <button type="submit" class="btn-primary">Save Nutrition</button>
+        </form>
       </div>
-    </section>
-  </main>
+      <div class="card">
+        <h2 class="card-title">&#9733; Workout Log</h2>
+        <form class="log-form" onsubmit="logWorkout(event)">
+          <div class="form-group"><label>Date</label><input type="date" id="workout-date" required/></div>
+          <div class="form-group"><label>Workout Type</label>
+            <select id="workout-type">
+              <option value="Strength">Strength Training</option>
+              <option value="Cardio">Cardio</option>
+              <option value="HIIT">HIIT</option>
+              <option value="Yoga">Yoga / Flexibility</option>
+              <option value="Sports">Sports</option>
+              <option value="Walking">Walking / Hiking</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Duration (min)</label><input type="number" id="workout-duration" min="1" max="600" placeholder="e.g. 60"/></div>
+            <div class="form-group"><label>Calories Burned</label><input type="number" id="workout-calories" min="0" max="3000" placeholder="e.g. 400"/></div>
+          </div>
+          <div class="form-group"><label>Notes (optional)</label><input type="text" id="workout-notes" placeholder="e.g. PR on bench press!"/></div>
+          <button type="submit" class="btn-primary">Save Workout</button>
+        </form>
+      </div>
+    </div>
+    <div class="card full-width mt-16">
+      <h2 class="card-title">Recent Log Entries</h2>
+      <div id="recent-entries"><p class="empty-state">No entries logged yet. Start adding data above!</p></div>
+    </div>
+  </section>
 
-  <div id="toast" class="toast"></div>
+  <!-- BODY STATS -->
+  <section id="section-body" class="section">
+    <div class="charts-grid">
+      <div class="card">
+        <div class="chart-header"><h2 class="card-title">Weight Over Time</h2><div class="period-filters" data-chart="bodyWeightChart"><button class="period-btn active" data-period="daily">D</button><button class="period-btn" data-period="monthly">M</button><button class="period-btn" data-period="quarterly">Q</button><button class="period-btn" data-period="yearly">Y</button></div></div>
+        <div class="chart-container"><canvas id="bodyWeightChart"></canvas></div><p class="no-data-msg" id="no-body-weight">No weight data logged.</p>
+      </div>
+      <div class="card">
+        <div class="chart-header"><h2 class="card-title">Body Fat % Over Time</h2><div class="period-filters" data-chart="bodyFatChart"><button class="period-btn active" data-period="daily">D</button><button class="period-btn" data-period="monthly">M</button><button class="period-btn" data-period="quarterly">Q</button><button class="period-btn" data-period="yearly">Y</button></div></div>
+        <div class="chart-container"><canvas id="bodyFatChart"></canvas></div><p class="no-data-msg" id="no-body-fat">No body fat data logged.</p>
+      </div>
+    </div>
+    <div class="charts-grid">
+      <div class="card">
+        <div class="chart-header"><h2 class="card-title">Resting Heart Rate</h2><div class="period-filters" data-chart="hrChart"><button class="period-btn active" data-period="daily">D</button><button class="period-btn" data-period="monthly">M</button><button class="period-btn" data-period="quarterly">Q</button><button class="period-btn" data-period="yearly">Y</button></div></div>
+        <div class="chart-container"><canvas id="hrChart"></canvas></div><p class="no-data-msg" id="no-hr">No heart rate data logged.</p>
+      </div>
+      <div class="card">
+        <div class="chart-header"><h2 class="card-title">Sleep Duration</h2><div class="period-filters" data-chart="sleepChart"><button class="period-btn active" data-period="daily">D</button><button class="period-btn" data-period="monthly">M</button><button class="period-btn" data-period="quarterly">Q</button><button class="period-btn" data-period="yearly">Y</button></div></div>
+        <div class="chart-container"><canvas id="sleepChart"></canvas></div><p class="no-data-msg" id="no-sleep">No sleep data logged.</p>
+      </div>
+    </div>
+    <div class="card full-width">
+      <div class="chart-header"><h2 class="card-title">Water Intake (oz)</h2><div class="period-filters" data-chart="waterChart"><button class="period-btn active" data-period="daily">D</button><button class="period-btn" data-period="monthly">M</button><button class="period-btn" data-period="quarterly">Q</button><button class="period-btn" data-period="yearly">Y</button></div></div>
+      <div class="chart-container"><canvas id="waterChart"></canvas></div><p class="no-data-msg" id="no-water">No water intake data logged.</p>
+    </div>
+  </section>
 
-  <script src="app.js"></script>
+  <!-- NUTRITION -->
+  <section id="section-nutrition" class="section">
+    <div class="charts-grid">
+      <div class="card">
+        <div class="chart-header"><h2 class="card-title">Calorie Trend</h2><div class="period-filters" data-chart="nutrCalChart"><button class="period-btn active" data-period="daily">D</button><button class="period-btn" data-period="monthly">M</button><button class="period-btn" data-period="quarterly">Q</button><button class="period-btn" data-period="yearly">Y</button></div></div>
+        <div class="chart-container"><canvas id="nutrCalChart"></canvas></div><p class="no-data-msg" id="no-nutr-cal">No calorie data logged.</p>
+      </div>
+      <div class="card">
+        <div class="chart-header"><h2 class="card-title">Protein Intake (g)</h2><div class="period-filters" data-chart="proteinChart"><button class="period-btn active" data-period="daily">D</button><button class="period-btn" data-period="monthly">M</button><button class="period-btn" data-period="quarterly">Q</button><button class="period-btn" data-period="yearly">Y</button></div></div>
+        <div class="chart-container"><canvas id="proteinChart"></canvas></div><p class="no-data-msg" id="no-protein">No protein data logged.</p>
+      </div>
+    </div>
+    <div class="charts-grid">
+      <div class="card">
+        <div class="chart-header"><h2 class="card-title">Carbs vs Fats (g)</h2><div class="period-filters" data-chart="carbsFatsChart"><button class="period-btn active" data-period="daily">D</button><button class="period-btn" data-period="monthly">M</button><button class="period-btn" data-period="quarterly">Q</button><button class="period-btn" data-period="yearly">Y</button></div></div>
+        <div class="chart-container"><canvas id="carbsFatsChart"></canvas></div><p class="no-data-msg" id="no-carbs-fats">No carb/fat data logged.</p>
+      </div>
+      <div class="card">
+        <div class="chart-header"><h2 class="card-title">Average Macros</h2></div>
+        <div class="chart-container chart-container-sm"><canvas id="avgMacroChart"></canvas></div><p class="no-data-msg" id="no-avg-macro">No nutrition data logged.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKOUTS -->
+  <section id="section-workouts" class="section">
+    <div class="charts-grid">
+      <div class="card">
+        <div class="chart-header"><h2 class="card-title">Workout Frequency</h2><div class="period-filters" data-chart="wkFreqChart"><button class="period-btn active" data-period="weekly">W</button><button class="period-btn" data-period="monthly">M</button><button class="period-btn" data-period="quarterly">Q</button><button class="period-btn" data-period="yearly">Y</button></div></div>
+        <div class="chart-container"><canvas id="wkFreqChart"></canvas></div><p class="no-data-msg" id="no-wk-freq">No workout data logged.</p>
+      </div>
+      <div class="card">
+        <div class="chart-header"><h2 class="card-title">Workout Type Distribution</h2></div>
+        <div class="chart-container chart-container-sm"><canvas id="wkTypeChart"></canvas></div><p class="no-data-msg" id="no-wk-type">No workout data logged.</p>
+      </div>
+    </div>
+    <div class="charts-grid">
+      <div class="card">
+        <div class="chart-header"><h2 class="card-title">Duration Per Session (min)</h2><div class="period-filters" data-chart="wkDurChart"><button class="period-btn active" data-period="daily">D</button><button class="period-btn" data-period="monthly">M</button><button class="period-btn" data-period="quarterly">Q</button><button class="period-btn" data-period="yearly">Y</button></div></div>
+        <div class="chart-container"><canvas id="wkDurChart"></canvas></div><p class="no-data-msg" id="no-wk-dur">No workout data logged.</p>
+      </div>
+      <div class="card">
+        <div class="chart-header"><h2 class="card-title">Calories Burned Per Session</h2><div class="period-filters" data-chart="wkCalBurnChart"><button class="period-btn active" data-period="daily">D</button><button class="period-btn" data-period="monthly">M</button><button class="period-btn" data-period="quarterly">Q</button><button class="period-btn" data-period="yearly">Y</button></div></div>
+        <div class="chart-container"><canvas id="wkCalBurnChart"></canvas></div><p class="no-data-msg" id="no-wk-cal-burn">No workout data logged.</p>
+      </div>
+    </div>
+    <div class="card full-width">
+      <h2 class="card-title">Workout Log</h2>
+      <div id="workout-table-container"><p class="empty-state">No workouts logged yet.</p></div>
+    </div>
+  </section>
+
+  <!-- GOALS -->
+  <section id="section-goals" class="section">
+    <div class="card full-width">
+      <h2 class="card-title">Set Your Health Goals</h2>
+      <form class="log-form goals-form" onsubmit="saveGoals(event)">
+        <div class="form-row">
+          <div class="form-group"><label>Height (inches)</label><input type="number" id="goal-height" step="0.5" min="48" max="96" placeholder="e.g. 70"/></div>
+          <div class="form-group"><label>Target Weight (lbs)</label><input type="number" id="goal-weight" step="0.1" min="50" max="700" placeholder="e.g. 165"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Daily Calorie Goal</label><input type="number" id="goal-calories" min="800" max="8000" placeholder="e.g. 2000"/></div>
+          <div class="form-group"><label>Daily Protein Goal (g)</label><input type="number" id="goal-protein" min="0" max="500" placeholder="e.g. 150"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Daily Steps Goal</label><input type="number" id="goal-steps" min="0" max="100000" placeholder="e.g. 10000"/></div>
+          <div class="form-group"><label>Weekly Workouts Goal</label><input type="number" id="goal-workouts" min="0" max="21" placeholder="e.g. 4"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Target Body Fat %</label><input type="number" id="goal-bodyfat" step="0.1" min="1" max="60" placeholder="e.g. 15"/></div>
+          <div class="form-group"><label>Daily Water Goal (oz)</label><input type="number" id="goal-water" min="0" max="500" placeholder="e.g. 96"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Sleep Goal (hrs)</label><input type="number" id="goal-sleep" step="0.5" min="4" max="12" placeholder="e.g. 8"/></div>
+          <div class="form-group"><label>Target Resting HR (bpm)</label><input type="number" id="goal-hr" min="30" max="120" placeholder="e.g. 60"/></div>
+        </div>
+        <button type="submit" class="btn-primary">Save Goals</button>
+      </form>
+    </div>
+    <div class="card full-width" id="goals-summary" style="display:none">
+      <h2 class="card-title">Current Goals</h2>
+      <div class="goals-display" id="goals-display"></div>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="section-profile" class="section">
+    <div class="profile-page-grid">
+      <div class="card profile-hero-card">
+        <div class="profile-avatar-big" id="profile-avatar-big"></div>
+        <div class="profile-name-big" id="profile-name-big">--</div>
+        <div class="profile-bio-big" id="profile-bio-big"></div>
+        <div class="profile-meta" id="profile-meta"></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Edit Profile</h2>
+        <form class="log-form" onsubmit="saveProfile(event)">
+          <div class="form-row">
+            <div class="form-group"><label>First Name *</label><input type="text" id="profile-firstname" placeholder="First Name"/></div>
+            <div class="form-group"><label>Last Name *</label><input type="text" id="profile-lastname" placeholder="Last Name"/></div>
+          </div>
+          <div class="form-group"><label>Email *</label><input type="email" id="profile-email" placeholder="your@email.com"/></div>
+          <div class="form-group"><label>Bio</label><textarea id="profile-bio" class="profile-bio-textarea" placeholder="A little about yourself..." rows="3"></textarea></div>
+          <div class="form-row">
+            <div class="form-group"><label>Height (in)</label><input type="number" id="profile-height" step="0.5" placeholder="e.g. 70"/></div>
+            <div class="form-group"><label>Age</label><input type="number" id="profile-age" placeholder="e.g. 28"/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Sex</label>
+              <select id="profile-sex"><option value="">Select</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option></select>
+            </div>
+            <div class="form-group"><label>Activity Level</label>
+              <select id="profile-activity"><option value="">Select</option><option value="sedentary">Sedentary</option><option value="light">Lightly Active</option><option value="moderate">Moderately Active</option><option value="active">Very Active</option><option value="athlete">Athlete</option></select>
+            </div>
+          </div>
+          <div class="form-group"><label>Profile Photo</label>
+            <div class="profile-photo-upload" onclick="document.getElementById('profile-photo-input').click()">
+              <img id="profile-photo-preview" style="display:none"/>
+              <span id="profile-photo-text">Click to upload photo</span>
+            </div>
+            <input type="file" id="profile-photo-input" accept="image/*" style="display:none" onchange="handleProfilePhotoUpload(event)"/>
+          </div>
+          <button type="submit" class="btn-primary">Save Profile</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card full-width">
+      <h2 class="card-title">Email Preferences</h2>
+      <div class="email-prefs">
+        <div class="ep-row">
+          <div>
+            <div class="ep-title">Daily Health Summary</div>
+            <div class="ep-desc">Receive a personalized health recap each evening with your key stats and goal progress.</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="pref-email-daily" onchange="saveEmailPrefs()"/>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="ep-send-now" id="ep-send-now" style="display:none">
+          <p class="ep-send-info">Summary will be sent to <strong id="ep-send-email-addr"></strong></p>
+          <button class="btn-primary" onclick="sendEmailSummary()">📧 Send Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
 </body>
 </html>
